@@ -153,6 +153,98 @@
     color: var(--accent);
   }
   .nav-btn-hire:hover { background: var(--accent); color: white !important; }
+  .nav-btn-resume {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .nav-btn-resume:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  /* RESUME MODAL */
+  .resume-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+  .resume-modal.open { opacity: 1; visibility: visible; }
+  .resume-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 4, 12, 0.85);
+    backdrop-filter: blur(8px);
+  }
+  .resume-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(920px, 100%);
+    height: min(90vh, 900px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    transform: translateY(20px) scale(0.98);
+    transition: transform 0.3s ease;
+  }
+  .resume-modal.open .resume-modal-panel { transform: translateY(0) scale(1); }
+  .resume-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .resume-modal-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .resume-modal-close {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s;
+  }
+  .resume-modal-close:hover { border-color: var(--accent); color: var(--accent); }
+  .resume-modal-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #1a1a2e;
+  }
+  .btn-view-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+  .btn-view-more:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+  .projects-view-more { text-align: center; }
 
   /* SECTIONS */
   section { position: relative; z-index: 2; }
@@ -730,9 +822,22 @@
       <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
       <span>GitHub</span>
     </a>
-    <a href="resume.pdf" target="_blank" rel="noopener" class="nav-btn nav-btn-hire" download="Vishal_Yadav_Resume.pdf">Hire me</a>
+    <button type="button" class="nav-btn nav-btn-resume" id="open-resume-btn" aria-label="View resume">Resume</button>
+    <a href="#contact" class="nav-btn nav-btn-hire">Hire me</a>
   </div>
 </nav>
+
+<!-- RESUME MODAL -->
+<div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+  <div class="resume-modal-backdrop" id="resume-modal-backdrop"></div>
+  <div class="resume-modal-panel">
+    <div class="resume-modal-header">
+      <span class="resume-modal-title" id="resume-modal-title">Vishal Yadav — Resume</span>
+      <button type="button" class="resume-modal-close" id="close-resume-btn" aria-label="Close resume">×</button>
+    </div>
+    <iframe class="resume-modal-frame" src="about:blank" data-src="resume.pdf" title="Vishal Yadav Resume"></iframe>
+  </div>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -749,20 +854,6 @@
       AI & Machine Learning enthusiast<br>
       <span>4th-year B.Tech · CS (AI) @ Bennett University</span> · Learning, building, and growing every day.
     </p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary" id="view-projects-btn">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-        View Projects
-      </a>
-      <a href="https://github.com/vishxl08" target="_blank" class="btn btn-ghost">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-        GitHub
-      </a>
-      <a href="mailto:vishaly6215@gmail.com?subject=Hello%20Vishal" class="btn btn-ghost">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        Contact
-      </a>
-    </div>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -805,18 +896,62 @@
   </div>
 </section>
 
-<!-- PROJECTS (loaded from GitHub) -->
+<!-- PROJECTS (featured from resume) -->
 <section id="projects">
-  <p class="section-label">// github repos</p>
+  <p class="section-label">// selected work</p>
   <h2 class="section-title">What I've Built</h2>
-  <p class="about-text about-text-only" style="margin-top: -0.5rem; margin-bottom: 0; opacity: 1; transform: none;">
-    Pulled live from <a href="https://github.com/vishxl08?tab=repositories" target="_blank" rel="noopener" style="color: var(--accent);">@vishxl08</a> — every public repo, sorted by last update.
-  </p>
-  <div class="projects-grid" id="projects-grid">
-    <div class="projects-loading" id="projects-loading">fetching repos from github…</div>
+  <div class="projects-grid">
+    <article class="project-card visible">
+      <div class="project-num">01 / COMPUTER VISION</div>
+      <span class="project-icon">⚽</span>
+      <h3 class="project-name">Football YOLO Analysis</h3>
+      <p class="project-desc">Football video analysis with YOLOv8 for player, goalkeeper, referee, and ball detection — team classification, tracking, possession stats, heatmaps, and pass networks.</p>
+      <div class="project-highlight">mAP@50: 0.981 for player detection · 90–95% team classification accuracy</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">YOLOv8</span>
+        <span class="stack-tag">OpenCV</span>
+        <span class="stack-tag">PyTorch</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vishxl08/Football_Yolov8_detection-Analyzer" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+      </div>
+    </article>
+    <article class="project-card visible" style="transition-delay: 0.1s;">
+      <div class="project-num">02 / FULL-STACK AI</div>
+      <span class="project-icon">🥗</span>
+      <h3 class="project-name">NutriAI</h3>
+      <p class="project-desc">Smart nutrition & fitness tracker with AI food scanner (Groq Llama Vision), macro dashboards, and serverless deployment on Vercel with Neon PostgreSQL.</p>
+      <div class="project-highlight">Groq Llama Vision · Django REST · JWT auth</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Django</span>
+        <span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vishxl08/nutriai" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+      </div>
+    </article>
+    <article class="project-card visible" style="transition-delay: 0.2s;">
+      <div class="project-num">03 / GENAI / RAG</div>
+      <span class="project-icon">⚖️</span>
+      <h3 class="project-name">ClauseGuard</h3>
+      <p class="project-desc">AI legal document risk analyzer with RAG-based Q&A, clause risk scoring (1–10), and plain-English summaries for NDAs, leases, and loan documents.</p>
+      <div class="project-highlight">ChromaDB + LangChain RAG · Groq LLM</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">LangChain</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vishxl08/ClauseGuard" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+      </div>
+    </article>
   </div>
-  <div class="projects-refresh">
-    <a href="https://github.com/vishxl08?tab=repositories" target="_blank" rel="noopener">see all on github →</a>
+  <div class="projects-view-more">
+    <a href="https://github.com/vishxl08?tab=repositories" target="_blank" rel="noopener" class="btn-view-more">View more projects on GitHub →</a>
   </div>
 </section>
 
@@ -917,10 +1052,6 @@
     <h2 class="contact-title">Let's build something <span style="background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">amazing.</span></h2>
     <p class="contact-sub">I'm open to internships, research collaborations, and exciting AI projects. Always happy to talk ML, GenAI, or anything in between.</p>
     <div class="contact-links">
-      <a href="resume.pdf" target="_blank" rel="noopener" class="contact-btn email" download="Vishal_Yadav_Resume.pdf">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download resume
-      </a>
       <a href="mailto:vishaly6215@gmail.com?subject=Hello%20Vishal" class="contact-btn email" id="contact-email">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Email me
@@ -933,7 +1064,7 @@
         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
         GitHub
       </a>
-      <a href="https://www.linkedin.com/in/vishal-yadav15" target="_blank" rel="noopener" class="contact-btn linkedin">
+      <a href="https://www.linkedin.com/in/vishal-yadav15/" target="_blank" rel="noopener" class="contact-btn linkedin">
         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.062 2.062 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         LinkedIn
       </a>
@@ -966,7 +1097,7 @@
   }
   animateTrail();
 
-  document.querySelectorAll('a, button').forEach(el => {
+  document.querySelectorAll('a, button, .nav-btn-resume').forEach(el => {
     el.addEventListener('mouseenter', () => {
       cursor.style.transform = 'scale(2.5)';
       trail.style.transform = 'scale(0.5)';
@@ -987,100 +1118,40 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll(
-    '.section-label, .section-title, .about-text, .skill-group, .research-card, .edu-card, .contact-title, .contact-sub, .contact-links'
+    '.section-label, .section-title, .about-text, .skill-group, .project-card, .research-card, .edu-card, .contact-title, .contact-sub, .contact-links'
   ).forEach(el => observer.observe(el));
 
   document.querySelectorAll('.skill-group').forEach((el, i) => {
     el.style.transitionDelay = (i * 0.08) + 's';
   });
 
-  // GITHUB PROJECTS
-  const GITHUB_USER = 'vishxl08';
-  const projectsGrid = document.getElementById('projects-grid');
-  let reposLoaded = false;
+  // RESUME MODAL (view in-page, no download)
+  const resumeModal = document.getElementById('resume-modal');
+  const resumeFrame = resumeModal?.querySelector('.resume-modal-frame');
+  const openResumeBtn = document.getElementById('open-resume-btn');
+  const closeResumeBtn = document.getElementById('close-resume-btn');
+  const resumeBackdrop = document.getElementById('resume-modal-backdrop');
 
-  function formatRepoName(name) {
-    return name.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  }
-
-  function formatDate(iso) {
-    return new Date(iso).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
-  }
-
-  function repoIcon(name, lang) {
-    const n = name.toLowerCase();
-    if (n.includes('football') || n.includes('yolo') || n.includes('player')) return '⚽';
-    if (n.includes('nutri') || n.includes('food')) return '🥗';
-    if (n.includes('clause') || n.includes('legal')) return '⚖️';
-    if (n.includes('heart') || n.includes('diagnosis') || n.includes('smart')) return '🏥';
-    if (n.includes('stock') || n.includes('loan') || n.includes('credit')) return '📈';
-    if (n.includes('nlp') || n.includes('debate')) return '📝';
-    if (n.includes('deepfake') || n.includes('image')) return '🖼️';
-    if (n.includes('game') || n.includes('java')) return '🎮';
-    if (lang === 'Python') return '🐍';
-    if (lang === 'JavaScript') return '⚡';
-    return '📦';
-  }
-
-  function renderRepoCard(repo, index) {
-    const card = document.createElement('article');
-    card.className = 'project-card';
-    card.style.transitionDelay = (index % 6) * 0.08 + 's';
-    const desc = repo.description || 'No description yet — check the repo for what I was building.';
-    const lang = repo.language ? `<span class="stack-tag">${repo.language}</span>` : '';
-    const stars = repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : '';
-    const forkBadge = repo.fork ? '<span class="stack-tag">fork</span>' : '';
-    card.innerHTML = `
-      <div class="project-num">${String(index + 1).padStart(2, '0')} / ${repo.language || 'repo'}</div>
-      <span class="project-icon">${repoIcon(repo.name, repo.language)}</span>
-      <h3 class="project-name">${formatRepoName(repo.name)}</h3>
-      <p class="project-meta">updated ${formatDate(repo.updated_at)}${stars}</p>
-      <p class="project-desc">${desc}</p>
-      <div class="project-stack">${lang}${forkBadge}</div>
-      <div class="project-links">
-        <a href="${repo.html_url}" target="_blank" rel="noopener" class="project-link">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-          View on GitHub
-        </a>
-      </div>
-    `;
-    observer.observe(card);
-    return card;
-  }
-
-  async function loadGitHubRepos() {
-    if (reposLoaded) return;
-    const loading = document.getElementById('projects-loading');
-    try {
-      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
-      if (!res.ok) throw new Error('GitHub API error');
-      const repos = await res.json();
-      const filtered = repos
-        .filter(r => r.name !== GITHUB_USER)
-        .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-      if (loading) loading.remove();
-      if (filtered.length === 0) {
-        projectsGrid.innerHTML = '<div class="projects-error">No public repos found.</div>';
-        return;
-      }
-      filtered.forEach((repo, i) => {
-        projectsGrid.appendChild(renderRepoCard(repo, i));
-      });
-      reposLoaded = true;
-    } catch (err) {
-      if (loading) loading.remove();
-      projectsGrid.innerHTML = `
-        <div class="projects-error">
-          Couldn't load repos right now. 
-          <a href="https://github.com/${GITHUB_USER}?tab=repositories" target="_blank" rel="noopener" style="color: var(--accent);">Open GitHub →</a>
-        </div>`;
+  function openResume() {
+    if (!resumeModal || !resumeFrame) return;
+    if (!resumeFrame.src || resumeFrame.src === 'about:blank') {
+      resumeFrame.src = resumeFrame.dataset.src + '#toolbar=0&navpanes=0';
     }
+    resumeModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
 
-  loadGitHubRepos();
+  function closeResume() {
+    if (!resumeModal) return;
+    resumeModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-  document.getElementById('view-projects-btn')?.addEventListener('click', () => {
-    loadGitHubRepos();
+  openResumeBtn?.addEventListener('click', openResume);
+  closeResumeBtn?.addEventListener('click', closeResume);
+  resumeBackdrop?.addEventListener('click', closeResume);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeResume();
   });
 </script>
 </body>
