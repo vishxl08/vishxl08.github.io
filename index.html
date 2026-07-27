@@ -162,73 +162,6 @@
   }
   .nav-btn-resume:hover { border-color: var(--accent2); color: var(--accent2); }
 
-  /* RESUME MODAL */
-  .resume-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s, visibility 0.3s;
-  }
-  .resume-modal.open { opacity: 1; visibility: visible; }
-  .resume-modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(4, 4, 12, 0.85);
-    backdrop-filter: blur(8px);
-  }
-  .resume-modal-panel {
-    position: relative;
-    z-index: 1;
-    width: min(920px, 100%);
-    height: min(90vh, 900px);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-    transform: translateY(20px) scale(0.98);
-    transition: transform 0.3s ease;
-  }
-  .resume-modal.open .resume-modal-panel { transform: translateY(0) scale(1); }
-  .resume-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-  .resume-modal-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1rem;
-  }
-  .resume-modal-close {
-    width: 36px; height: 36px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--text);
-    font-size: 1.25rem;
-    cursor: pointer;
-    line-height: 1;
-    transition: all 0.2s;
-  }
-  .resume-modal-close:hover { border-color: var(--accent); color: var(--accent); }
-  .resume-modal-frame {
-    flex: 1;
-    width: 100%;
-    border: none;
-    background: #1a1a2e;
-  }
   .btn-view-more {
     display: inline-flex;
     align-items: center;
@@ -524,13 +457,41 @@
     margin-bottom: 1rem;
     display: block;
   }
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
   .project-name {
     font-family: 'Syne', sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
     color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
   }
+  .project-name:hover { color: var(--accent); }
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .badge-dot-small { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .badge-live { color: #00ff88; border: 1px solid rgba(0,255,136,0.35); background: rgba(0,255,136,0.08); }
+  .badge-live .badge-dot-small { background: #00ff88; animation: pulse 2s infinite; }
+  .badge-repo { color: var(--muted); border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+  .badge-repo .badge-dot-small { background: var(--muted); }
   .project-desc {
     font-size: 0.9rem;
     color: var(--muted);
@@ -789,10 +750,51 @@
   .edu-degree { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.25rem; }
   .edu-meta { font-size: 0.85rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
 
+  /* CERTIFICATIONS */
+  #certifications {
+    padding: 6rem 3rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-inner { max-width: 1200px; margin: 0 auto; }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .cert-card.visible { opacity: 1; transform: translateY(0); }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(124,106,247,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .cert-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .cert-issuer { font-size: 0.85rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
-    #hero, #about, #projects, #skills, #research, #contact, #edu { padding: 4rem 1.5rem; }
+    #hero, #about, #projects, #skills, #research, #contact, #edu, #certifications { padding: 4rem 1.5rem; }
     .nav-actions .nav-btn-github span { display: none; }
     .about-grid { grid-template-columns: 1fr; gap: 2rem; }
     .projects-grid { grid-template-columns: 1fr; }
@@ -822,22 +824,10 @@
       <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
       <span>GitHub</span>
     </a>
-    <button type="button" class="nav-btn nav-btn-resume" id="open-resume-btn" aria-label="View resume">Resume</button>
+    <a href="assets/resume.pdf" target="_blank" rel="noopener" class="nav-btn nav-btn-resume" aria-label="View resume">Resume</a>
     <a href="#contact" class="nav-btn nav-btn-hire">Hire me</a>
   </div>
 </nav>
-
-<!-- RESUME MODAL -->
-<div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-  <div class="resume-modal-backdrop" id="resume-modal-backdrop"></div>
-  <div class="resume-modal-panel">
-    <div class="resume-modal-header">
-      <span class="resume-modal-title" id="resume-modal-title">Vishal Yadav — Resume</span>
-      <button type="button" class="resume-modal-close" id="close-resume-btn" aria-label="Close resume">×</button>
-    </div>
-    <iframe class="resume-modal-frame" src="about:blank" data-src="resume.pdf" title="Vishal Yadav Resume"></iframe>
-  </div>
-</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -904,27 +894,54 @@
   <h2 class="section-title">What I've Built</h2>
   <div class="projects-grid">
     <article class="project-card visible">
-      <div class="project-num">01 / COMPUTER VISION</div>
-      <span class="project-icon">⚽</span>
-      <h3 class="project-name">Football YOLO Analysis</h3>
-      <p class="project-desc">Football video analysis with YOLOv8 for player, goalkeeper, referee, and ball detection — team classification, tracking, possession stats, heatmaps, and pass networks.</p>
-      <div class="project-highlight">mAP@50: 0.981 for player detection · 90–95% team classification accuracy</div>
+      <div class="project-num">01 / FINTECH &amp; PRIVACY AI</div>
+      <span class="project-icon">🐷</span>
+      <div class="project-header">
+        <a href="https://gullak-wqgm.onrender.com" target="_blank" rel="noopener" class="project-name">Gullak</a>
+        <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
+      </div>
+      <p class="project-desc">Privacy-first daily budget tracker with AI-powered Indian bank statement intelligence — parses 15 banks' PDF statements entirely in memory and never touches banking credentials or UPI. Optional Groq-powered chat where SQL computes every number and the LLM only narrates, making hallucinated totals structurally impossible.</p>
+      <div class="project-highlight">404 tests · 95.3% coverage · 100% offline categorization accuracy</div>
       <div class="project-stack">
         <span class="stack-tag">Python</span>
-        <span class="stack-tag">YOLOv8</span>
-        <span class="stack-tag">OpenCV</span>
-        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">SQLAlchemy</span>
+        <span class="stack-tag">HTMX</span>
+        <span class="stack-tag">Groq</span>
       </div>
       <div class="project-links">
-        <a href="https://github.com/vishxl08/Football_Yolov8_detection-Analyzer" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+        <a href="https://github.com/vishxl08/Gullak" target="_blank" rel="noopener" class="project-link">Source →</a>
       </div>
     </article>
     <article class="project-card visible" style="transition-delay: 0.1s;">
-      <div class="project-num">02 / FULL-STACK AI</div>
+      <div class="project-num">02 / GENAI AGENTS</div>
+      <span class="project-icon">🧠</span>
+      <div class="project-header">
+        <a href="https://researchmind-henna.vercel.app/" target="_blank" rel="noopener" class="project-name">ResearchMind</a>
+        <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
+      </div>
+      <p class="project-desc">Autonomous research agent built on LangGraph (10+ reasoning nodes) that researches across Wikipedia, arXiv, and web search, backed by a RAG-based Qdrant memory layer. Streams live agent reasoning over WebSockets and runs scheduled research jobs via Celery with automated email reports.</p>
+      <div class="project-highlight">DRF + JWT · quick/deep/expert depth · citation-grounded PDF/Word reports</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">LangGraph</span>
+        <span class="stack-tag">Django</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Qdrant</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/vishxl08/Researchmind" target="_blank" rel="noopener" class="project-link">Source →</a>
+      </div>
+    </article>
+    <article class="project-card visible" style="transition-delay: 0.2s;">
+      <div class="project-num">03 / FULL-STACK AI</div>
       <span class="project-icon">🥗</span>
-      <h3 class="project-name">NutriAI</h3>
-      <p class="project-desc">Smart nutrition & fitness tracker with AI food scanner (Groq Llama Vision), macro dashboards, and serverless deployment on Vercel with Neon PostgreSQL.</p>
-      <div class="project-highlight">Groq Llama Vision · Django REST · JWT auth</div>
+      <div class="project-header">
+        <a href="https://nutriai-pi.vercel.app/" target="_blank" rel="noopener" class="project-name">NutriAI</a>
+        <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
+      </div>
+      <p class="project-desc">AI food scanner (Groq Llama Vision) that auto-recognizes food from images and estimates calories and macros, with an interactive ApexCharts dashboard for weekly macro trends, weight logs, and water intake.</p>
+      <div class="project-highlight">DRF + SimpleJWT auth · serverless on Vercel + Neon PostgreSQL</div>
       <div class="project-stack">
         <span class="stack-tag">Python</span>
         <span class="stack-tag">Django</span>
@@ -932,13 +949,16 @@
         <span class="stack-tag">JavaScript</span>
       </div>
       <div class="project-links">
-        <a href="https://github.com/vishxl08/nutriai" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+        <a href="https://github.com/vishxl08/nutriai" target="_blank" rel="noopener" class="project-link">Source →</a>
       </div>
     </article>
-    <article class="project-card visible" style="transition-delay: 0.2s;">
-      <div class="project-num">03 / GENAI / RAG</div>
+    <article class="project-card visible" style="transition-delay: 0.3s;">
+      <div class="project-num">04 / GENAI / RAG</div>
       <span class="project-icon">⚖️</span>
-      <h3 class="project-name">ClauseGuard</h3>
+      <div class="project-header">
+        <a href="https://clause-guard-five.vercel.app" target="_blank" rel="noopener" class="project-name">ClauseGuard</a>
+        <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
+      </div>
       <p class="project-desc">AI legal document risk analyzer with RAG-based Q&A, clause risk scoring (1–10), and plain-English summaries for NDAs, leases, and loan documents.</p>
       <div class="project-highlight">ChromaDB + LangChain RAG · Groq LLM</div>
       <div class="project-stack">
@@ -948,7 +968,25 @@
         <span class="stack-tag">LangChain</span>
       </div>
       <div class="project-links">
-        <a href="https://github.com/vishxl08/ClauseGuard" target="_blank" rel="noopener" class="project-link">View on GitHub</a>
+        <a href="https://github.com/vishxl08/ClauseGuard" target="_blank" rel="noopener" class="project-link">Source →</a>
+      </div>
+    </article>
+    <article class="project-card visible" style="transition-delay: 0.4s;">
+      <div class="project-num">05 / COMPUTER VISION</div>
+      <span class="project-icon">⚽</span>
+      <div class="project-header">
+        <a href="https://github.com/vishxl08/Football_Yolov8_detection-Analyzer" target="_blank" rel="noopener" class="project-name">Football YOLO Analysis</a>
+        <span class="project-badge badge-repo"><span class="badge-dot-small"></span>Repo</span>
+      </div>
+      <p class="project-desc">Real-time YOLOv8 detection of players, goalkeepers, referees, and the ball, fine-tuned on a custom Roboflow dataset. Two team-classification pipelines — K-Means on HSV jersey crops and SigLIP embeddings + UMAP — feed possession, speed/distance, pass-network, and KDE heatmap analytics mapped to the pitch via OpenCV homography.</p>
+      <div class="project-highlight">mAP@50 0.981 · 90–95% team-classification accuracy</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">YOLOv8</span>
+        <span class="stack-tag">OpenCV</span>
+        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">Scikit-learn</span>
+        <span class="stack-tag">Pandas</span>
       </div>
     </article>
   </div>
@@ -963,18 +1001,17 @@
     <p class="section-label">// undergraduate research</p>
     <h2 class="section-title">Research Work</h2>
     <div class="research-card">
-      <h3 class="research-title">Abstractive Summarization on a Low-Resource Language: Konkani</h3>
-      <div class="research-mentor">Mentor: Mr. Vaibhav Sharma, Asst. Professor, SCSET — Bennett University</div>
+      <h3 class="research-title">Abstractive Summarization for Low-Resource Indic Languages (Konkani &amp; Assamese)</h3>
+      <div class="research-mentor">ICETTACS 2026 · Peer-Reviewed</div>
       <div class="rouge-scores">
-        <span class="rouge-pill r1">ROUGE-1: 76.85</span>
-        <span class="rouge-pill r2">ROUGE-2: 39.92</span>
-        <span class="rouge-pill rl">ROUGE-L: 76.89</span>
+        <span class="rouge-pill r1">ROUGE-L: 76.88</span>
+        <span class="rouge-pill r2">BERTScore F1: 0.8934</span>
+        <span class="rouge-pill rl">1,900% vs Lead-1</span>
       </div>
       <ul class="research-bullets">
-        <li>Built the <strong>first known Konkani NLP corpus</strong> of 18,055 article-headline pairs by scraping bhaangarbhuin.com across 9 content categories using BeautifulSoup with Unicode normalization for Devanagari script.</li>
-        <li>Fine-tuned <strong>IndicBART</strong> (AI4Bharat's mBART-based seq2seq model) on Konkani data — the <strong>first published abstractive NLP benchmark</strong> for Konkani language.</li>
-        <li>Validated abstractive capability via Lead-1 baseline test and novel N-gram analysis confirming deep synthesis over extractive copying.</li>
-        <li>Resolved tokenization failures with custom HuggingFace config and eliminated hallucination loops using repetition penalty and n-gram blocking.</li>
+        <li>Co-authored a peer-reviewed paper fine-tuning <strong>IndicBART</strong> on 38,000+ scraped article-headline pairs across two low-resource Indic languages.</li>
+        <li>Achieved <strong>ROUGE-L 76.88</strong> for Konkani (1,900% gain over Lead-1 baseline) via a Marathi proxy-token strategy, validated with <strong>BERTScore F1 0.8934</strong>.</li>
+        <li>Built a custom tokenizer for agglutinative Assamese text and a novel <strong>Fact-Anchored ROUGE</strong> metric using NER overlap to catch hallucination.</li>
       </ul>
     </div>
   </div>
@@ -989,58 +1026,79 @@
       <div class="skill-group">
         <div class="skill-group-label">Languages</div>
         <div class="skill-tags">
-          <span class="skill-tag">Python</span>
           <span class="skill-tag">C++</span>
+          <span class="skill-tag">Python</span>
           <span class="skill-tag">SQL</span>
-          <span class="skill-tag">JavaScript</span>
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-label">ML / AI</div>
+        <div class="skill-group-label">Core</div>
+        <div class="skill-tags">
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">GenAI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Frameworks / Tools</div>
         <div class="skill-tags">
           <span class="skill-tag">TensorFlow</span>
           <span class="skill-tag">PyTorch</span>
           <span class="skill-tag">Scikit-learn</span>
-          <span class="skill-tag">OpenCV</span>
-          <span class="skill-tag">YOLOv8</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">GenAI / NLP</div>
-        <div class="skill-tags">
-          <span class="skill-tag">LangChain</span>
-          <span class="skill-tag">HuggingFace</span>
-          <span class="skill-tag">ChromaDB</span>
-          <span class="skill-tag">Groq</span>
-          <span class="skill-tag">RAG</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Backend / Web</div>
-        <div class="skill-tags">
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">Django</span>
           <span class="skill-tag">Flask</span>
+          <span class="skill-tag">OpenCV</span>
           <span class="skill-tag">Streamlit</span>
-          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">LangGraph</span>
         </div>
       </div>
       <div class="skill-group">
-        <div class="skill-group-label">Core Areas</div>
-        <div class="skill-tags">
-          <span class="skill-tag">DSA</span>
-          <span class="skill-tag">Deep Learning</span>
-          <span class="skill-tag">Computer Vision</span>
-          <span class="skill-tag">NLP</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Tools</div>
+        <div class="skill-group-label">Dev Tools</div>
         <div class="skill-tags">
           <span class="skill-tag">Git</span>
           <span class="skill-tag">VS Code</span>
           <span class="skill-tag">Google Colab</span>
-          <span class="skill-tag">Vercel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="cert-inner">
+    <p class="section-label">// certifications</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🎖️</div>
+        <div>
+          <div class="cert-name">CUDA C++ Accelerated Computing</div>
+          <div class="cert-issuer">NVIDIA</div>
+        </div>
+      </div>
+      <div class="cert-card" style="transition-delay: 0.1s;">
+        <div class="cert-icon">🎖️</div>
+        <div>
+          <div class="cert-name">Introduction to Artificial Intelligence</div>
+          <div class="cert-issuer">IBM</div>
+        </div>
+      </div>
+      <div class="cert-card" style="transition-delay: 0.2s;">
+        <div class="cert-icon">🎖️</div>
+        <div>
+          <div class="cert-name">Introduction to Neural Networks</div>
+          <div class="cert-issuer">Johns Hopkins University</div>
+        </div>
+      </div>
+      <div class="cert-card" style="transition-delay: 0.3s;">
+        <div class="cert-icon">🎖️</div>
+        <div>
+          <div class="cert-name">Python for Data Science, AI &amp; Development</div>
+          <div class="cert-issuer">IBM</div>
         </div>
       </div>
     </div>
@@ -1120,40 +1178,11 @@
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll(
-    '.section-label, .section-title, .about-text, .skill-group, .project-card, .research-card, .edu-card, .contact-title, .contact-sub, .contact-links'
+    '.section-label, .section-title, .about-text, .skill-group, .project-card, .research-card, .edu-card, .cert-card, .contact-title, .contact-sub, .contact-links'
   ).forEach(el => observer.observe(el));
 
   document.querySelectorAll('.skill-group').forEach((el, i) => {
     el.style.transitionDelay = (i * 0.08) + 's';
-  });
-
-  // RESUME MODAL (view in-page, no download)
-  const resumeModal = document.getElementById('resume-modal');
-  const resumeFrame = resumeModal?.querySelector('.resume-modal-frame');
-  const openResumeBtn = document.getElementById('open-resume-btn');
-  const closeResumeBtn = document.getElementById('close-resume-btn');
-  const resumeBackdrop = document.getElementById('resume-modal-backdrop');
-
-  function openResume() {
-    if (!resumeModal || !resumeFrame) return;
-    if (!resumeFrame.src || resumeFrame.src === 'about:blank') {
-      resumeFrame.src = resumeFrame.dataset.src + '#toolbar=0&navpanes=0';
-    }
-    resumeModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeResume() {
-    if (!resumeModal) return;
-    resumeModal.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  openResumeBtn?.addEventListener('click', openResume);
-  closeResumeBtn?.addEventListener('click', closeResume);
-  resumeBackdrop?.addEventListener('click', closeResume);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeResume();
   });
 </script>
 </body>
