@@ -466,6 +466,9 @@
     margin-bottom: 0.75rem;
   }
   .project-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: 'Syne', sans-serif;
     font-size: 1.4rem;
     font-weight: 700;
@@ -474,6 +477,13 @@
     transition: color 0.3s;
   }
   .project-name:hover { color: var(--accent); }
+  .project-name-arrow {
+    font-size: 0.8rem;
+    color: var(--accent);
+    opacity: 0.65;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .project-name:hover .project-name-arrow { opacity: 1; transform: translate(2px, -2px); }
   .project-badge {
     display: inline-flex;
     align-items: center;
@@ -897,7 +907,7 @@
       <div class="project-num">01 / FINTECH &amp; PRIVACY AI</div>
       <span class="project-icon">🐷</span>
       <div class="project-header">
-        <a href="https://gullak-wqgm.onrender.com" target="_blank" rel="noopener" class="project-name">Gullak</a>
+        <a href="https://gullak-wqgm.onrender.com" target="_blank" rel="noopener" class="project-name">Gullak <span class="project-name-arrow" aria-hidden="true">↗</span></a>
         <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
       </div>
       <p class="project-desc">Privacy-first daily budget tracker with AI-powered Indian bank statement intelligence — parses 15 banks' PDF statements entirely in memory and never touches banking credentials or UPI. Optional Groq-powered chat where SQL computes every number and the LLM only narrates, making hallucinated totals structurally impossible.</p>
@@ -917,7 +927,7 @@
       <div class="project-num">02 / GENAI AGENTS</div>
       <span class="project-icon">🧠</span>
       <div class="project-header">
-        <a href="https://researchmind-henna.vercel.app/" target="_blank" rel="noopener" class="project-name">ResearchMind</a>
+        <a href="https://researchmind-henna.vercel.app/" target="_blank" rel="noopener" class="project-name">ResearchMind <span class="project-name-arrow" aria-hidden="true">↗</span></a>
         <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
       </div>
       <p class="project-desc">Autonomous research agent built on LangGraph (10+ reasoning nodes) that researches across Wikipedia, arXiv, and web search, backed by a RAG-based Qdrant memory layer. Streams live agent reasoning over WebSockets and runs scheduled research jobs via Celery with automated email reports.</p>
@@ -937,7 +947,7 @@
       <div class="project-num">03 / FULL-STACK AI</div>
       <span class="project-icon">🥗</span>
       <div class="project-header">
-        <a href="https://nutriai-pi.vercel.app/" target="_blank" rel="noopener" class="project-name">NutriAI</a>
+        <a href="https://nutriai-pi.vercel.app/" target="_blank" rel="noopener" class="project-name">NutriAI <span class="project-name-arrow" aria-hidden="true">↗</span></a>
         <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
       </div>
       <p class="project-desc">AI food scanner (Groq Llama Vision) that auto-recognizes food from images and estimates calories and macros, with an interactive ApexCharts dashboard for weekly macro trends, weight logs, and water intake.</p>
@@ -956,7 +966,7 @@
       <div class="project-num">04 / GENAI / RAG</div>
       <span class="project-icon">⚖️</span>
       <div class="project-header">
-        <a href="https://clause-guard-five.vercel.app" target="_blank" rel="noopener" class="project-name">ClauseGuard</a>
+        <a href="https://clause-guard-five.vercel.app" target="_blank" rel="noopener" class="project-name">ClauseGuard <span class="project-name-arrow" aria-hidden="true">↗</span></a>
         <span class="project-badge badge-live"><span class="badge-dot-small"></span>Live</span>
       </div>
       <p class="project-desc">AI legal document risk analyzer with RAG-based Q&A, clause risk scoring (1–10), and plain-English summaries for NDAs, leases, and loan documents.</p>
@@ -975,7 +985,7 @@
       <div class="project-num">05 / COMPUTER VISION</div>
       <span class="project-icon">⚽</span>
       <div class="project-header">
-        <a href="https://github.com/vishxl08/Football_Yolov8_detection-Analyzer" target="_blank" rel="noopener" class="project-name">Football YOLO Analysis</a>
+        <a href="https://github.com/vishxl08/Football_Yolov8_detection-Analyzer" target="_blank" rel="noopener" class="project-name">Football YOLO Analysis <span class="project-name-arrow" aria-hidden="true">↗</span></a>
         <span class="project-badge badge-repo"><span class="badge-dot-small"></span>Repo</span>
       </div>
       <p class="project-desc">Real-time YOLOv8 detection of players, goalkeepers, referees, and the ball, fine-tuned on a custom Roboflow dataset. Two team-classification pipelines — K-Means on HSV jersey crops and SigLIP embeddings + UMAP — feed possession, speed/distance, pass-network, and KDE heatmap analytics mapped to the pitch via OpenCV homography.</p>
